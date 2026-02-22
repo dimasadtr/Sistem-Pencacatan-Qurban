@@ -1,0 +1,909 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+a {
+	text-decoration: none;
+}
+
+li {
+	list-style: none;
+}
+
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+
+	--light: #F9F9F9;
+	--blue: #3C91E6;
+	--light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+	--dark: #342E37;
+	--red: #DB504A;
+	--yellow: #e79e48;
+        --coklat :#91714D;
+	--light-yellow: #f9f5eb;
+	--orange: #FD7238;
+	--light-orange: #fff0c4;
+	--green : #3FB2AD;
+}
+
+html {
+	overflow-x: hidden;
+}
+
+body.dark {
+	--light: #0C0C1E;
+	--grey: #060714;
+	--dark: #FBFBFB;
+
+}
+
+body {
+	background-color: #fffcf5;
+	/* background: linear-gradient(to top, #F9F6EE, #FFFFFF); */
+	overflow-x: hidden;
+}
+
+/* SIDEBAR */
+#sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 280px;
+	height: 100%;
+	background: linear-gradient(to top, #f9f5eb, #FFFFFF);
+	z-index: 2000;
+	font-family: var(--lato);
+	transition: .3s ease;
+	overflow-x: hidden;
+	scrollbar-width: none;
+}
+#sidebar::--webkit-scrollbar {
+	display: none;
+}
+
+#sidebar.hide {
+	width: 60px;
+}
+#sidebar .side-menu li {
+	height: 48px;
+	background: transparent;
+	margin-left: 6px;
+	border-radius: 48px 0 0 48px;
+	padding: 4px;
+}
+#sidebar .side-menu li.active {
+	background: var(--light-yellow);
+	position: relative;
+}
+#sidebar .side-menu li.active::before {
+	content: '';
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	top: -40px;
+	right: 0;
+	box-shadow: 20px 20px 0 var(--grey);
+	z-index: -1;
+}
+#sidebar .side-menu li.active::after {
+	content: '';
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	bottom: -40px;
+	right: 0;
+	box-shadow: 20px -20px 0 var(--grey);
+	z-index: -1;
+}
+#sidebar .side-menu li a {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	border-radius: 48px;
+	font-size: 16px;
+	color: var(--dark);
+	white-space: nowrap;
+	overflow-x: hidden;
+}
+#sidebar .side-menu.top li.active a {
+	color: var(--yellow);
+}
+#sidebar.hide .side-menu li a {
+	width: calc(48px - (4px * 2));
+	transition: width .3s ease;
+}
+#sidebar .side-menu li a.logout {
+	color: var(--red);
+	font-size: large;
+}
+#sidebar .side-menu.top li a:hover {
+	color: var(--yellow);
+}
+#sidebar .side-menu li a .bx {
+	min-width: calc(60px  - ((4px + 6px) * 2));
+	display: flex;
+	justify-content: center;
+}
+/* SIDEBAR */
+
+
+
+
+
+/* CONTENT */
+#content {
+	position: relative;
+	width: calc(100% - 280px);
+	left: 280px;
+	transition: .3s ease;
+}
+#sidebar.hide ~ #content {
+	width: calc(100% - 60px);
+	left: 60px;
+}
+
+
+
+
+/* NAVBAR */
+#content nav {
+	height: 100px;
+	background: linear-gradient(to left, #f9f5eb, #FFFFFF);
+	display: flex;
+	justify-content: flex-end;
+	text-align: right;
+	grid-gap: 24px;
+	font-family: var(--lato);
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+}
+.user-profile {
+	display: flex;
+	align-items: center;
+	margin-right: 30px;
+	color: var(--coklat);
+	font-family: var(--poppins);
+	font-weight: bold;
+	font-size: large;
+}
+
+.user-profile i {
+	font-size: 50px;
+	margin-right: 10px;
+	margin-left: 10px;
+}
+
+.user-profile .profile-info {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+
+/* NAVBAR */
+
+/* MAIN */
+#content main {
+	height: 100%;
+	padding: 10px 24px;
+	font-family: var(--poppins);
+	font-size: 14px;
+	max-height: 100%;
+	display: flex;
+	grid-gap: 24px;
+	flex-direction: row;
+	align-items: flex-start;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap; /* Untuk responsif kalau layar kecil */
+    padding: 20px;
+}
+
+#content main .box-info {
+	top: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 150px;
+	height: 395px;
+    width: calc(50% - 60px);
+    margin-right: 30px;
+    position: absolute;
+}
+
+#content main .box-info li {
+    flex: 1 1 calc(50% - 20px); 
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 10px;
+    gap: 16px;
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-height: 100px;
+justify-content: space-between;
+}
+
+.box-info li i {
+	font-size: 100px;
+	margin-left: 2px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+}
+
+/* Warna per ikon */
+.box-info li:nth-child(1) i {
+	color: var(--blue);
+}
+.box-info li:nth-child(2) i {
+	color: var(--yellow);
+}
+.box-info li:nth-child(3) i {
+	color: var(--orange);
+}
+.box-info li:nth-child(4) i {
+	color: var(--green);
+}
+
+.box-info li p {
+	font-size: 20px;
+	font-weight: normal;
+	color: var(--dark);
+	text-align: right;
+}
+
+.box-info li h3 {
+	font-size: 60px;
+	font-weight: bold;
+	color: var(--dark);
+	text-align: right;
+}
+
+
+#form_warga {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 24px 18px;
+    margin-top: 24px;
+    margin-right: 360px;
+	margin-top: 3px;
+	margin-bottom: 25px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	max-width: 50%; 
+
+}
+
+#form_warga h4 {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 1px;
+    display: block;
+    text-align: center;
+    padding-left: 0;
+}
+#form_warga .kolom-input {
+	display: grid;
+	gap: 10px;
+	flex: 1;
+    width: 180px;
+    margin-bottom: 0;
+    height: 100%;
+}
+
+
+#form_warga input[type="text"],
+#form_warga input[type="date"],
+#form_warga select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--dark);
+    border-radius: 7px;
+    font-size: 15px;
+    background: #fff;
+    transition: border 0.2s;
+}
+
+
+#form_warga button[type="submit"] {
+    width: 100%;
+    padding: 10px 0;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+}
+
+#form_warga button[type="submit"]:hover {
+    background: #2c908b;
+}
+
+/* history pembagian daging */
+.form-statistik-container {
+	background-color: transparent !important;
+	border: none !important;
+	outline: none !important;
+	background: none !important;
+	box-shadow: none !important;
+}
+
+.statistik-daging {
+    position: absolute;
+    top: 120px;
+    right: 25px;
+    width: 500px;
+    max-width: none;
+    padding: 10px;
+    background-color:transparent !important;
+    border-radius: 10px;
+}
+
+.hewan-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    gap: 20px;
+}
+
+.hewan-card img {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.hewan-card .info {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.hewan-card .info > div {
+    text-align: center;
+}
+
+.hewan-card .info strong {
+    color: #666;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hewan-card .info div {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px;
+}
+
+.penerima-terakhir {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.penerima-terakhir h3 {
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.penerima-terakhir p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.penerima-terakhir p:first-of-type {
+    font-weight: 600;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .statistik-daging {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+        margin-right: 0;
+    }
+    
+    .hewan-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hewan-card .info {
+        justify-content: center;
+        gap: 30px;
+    }
+}
+/* history pembagian daging */
+
+
+/**container transaksi keuangan**/
+
+.keuangan-kanan {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+	height: 574px;
+	margin-right: 1px;
+    z-index: 2;
+}
+.card-keuangan {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	flex: 1;
+	min-width: 260px;
+	max-height: 900px;
+	overflow-y: auto;
+}
+
+.card-box {
+	border-radius: 16px;
+	padding: 20px;
+	box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-box h4 {
+	margin-bottom: 5px;
+	color: #ffffff;
+	font-size: 12px;
+}
+
+.card-box p {
+	font-size: 22px;
+	font-weight: bold;
+	color: #ffffff;
+	margin: 0;
+}
+
+.card-pemasukan {
+	background: var(--green);
+}
+
+.card-pengeluaran {
+	background: var(--red);
+}
+
+.card-saldo {
+	background: var(--blue);
+}
+
+.card-terakhir {
+	background: var(--coklat);
+	
+}
+
+
+#content main .table-data {
+	display: block;
+	grid-gap: 24px;
+	margin-top: 24px;
+	width: 100%;
+	color: var(--dark);
+}
+#content main .table-data > div {
+	border-radius: 20px;
+	background: white;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	padding: 24px;
+	overflow-x: auto;
+}
+#content main .table-data .head {
+	display: flex;
+	align-items: center;
+	grid-gap: 16px;
+	margin-bottom: 24px;
+}
+#content main .table-data .head h3 {
+	font-size: 24px;
+	font-weight: 600;
+}
+#content main .table-data .head .bx {
+	cursor: pointer;
+}
+
+#content main .table-data .order {
+	flex-grow: 1;
+	flex-basis: 500px;
+}
+#content main .table-data .order table {
+	width: 100%;
+	border-collapse: collapse;
+	
+}
+
+th, td {
+	padding: 10px 2px;
+	border-bottom: 1px solid var(--light-orange);
+}
+#content main .table-data .order table th {
+	padding-bottom: 12px;
+	font-size: 13px;
+	text-align: left;
+}
+#content main .table-data .order table td {
+	padding: 16px 0;
+}
+#content main .table-data .order table tr td:first-child {
+	display: flex;
+	align-items: center;
+	grid-gap: 12px;
+	padding-left: 6px;
+}
+#content main .table-data .order table td img {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+#content main .table-data .order table tbody tr:hover {
+	background: var(--grey);
+}
+#content main .table-data .order table tbody tr {
+    border-bottom: 1px solid var(--light-orange);
+}
+#content main .table-data .order table tr td .status {
+	font-size: 10px;
+	padding: 6px 16px;
+	color: var(--light);
+	border-radius: 20px;
+	font-weight: 700;
+}
+#content main .table-data .order table tr td .status.completed {
+	background: var(--blue);
+}
+#content main .table-data .order table tr td .status.process {
+	background: var(--yellow);
+}
+#content main .table-data .order table tr td .status.pending {
+	background: var(--orange);
+}
+#content main .table-data .order table th:not(:last-child),
+#content main .table-data .order table td:not(:last-child) {
+    border-right: 1px solid var(--light-orange);
+}
+#content main .table-data .order table th,
+#content main .table-data .order table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.qr-role-section {
+    display: block;
+    max-width: 350px;
+    width: 100%;
+    clear: both;
+}
+
+.table-data table {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.table-data table th, 
+.table-data table td {
+    padding: 12px 8px;
+    font-size: 15px;
+}
+
+.table-data table th {
+    background: var(--light-orange);
+    color: var(--dark);
+    font-weight: 700;
+    border-bottom: 2px solid #f3e6c4;
+	
+}
+
+.table-data table tbody tr:hover {
+    background: #fff7e0;
+    transition: background 0.2s;
+}
+
+.table-data a {
+    color: var(--red);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: #ffe5e0;
+    transition: background 0.2s, color 0.2s;
+    font-size: 12px !important;
+    padding: 2px 7px !important;
+}
+
+
+.table-data a:hover {
+    background: rgb(245, 192, 192);
+}
+
+/* Plus button styling
+#btn-tambah {
+    background: var(--green);
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 28px !important;
+    transition: background 0.2s;
+}
+#btn-tambah:hover {
+    background: #28908a
+} */
+
+/* Responsive form */
+@media (max-width: 700px) {
+    #form_warga {
+        max-width: 100%;
+        padding: 16px 8px;
+    }
+}
+
+
+
+
+@media (max-width: 1100px) {
+    .keuangan-kanan {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+    }
+    #form_warga {
+        margin-right: 0;
+    }
+}
+
+@media screen and (max-width: 576px) {
+	#content nav form.show .form-input input {
+		display: block;
+		width: 100%;
+	}
+	#content nav form.show .form-input button {
+		width: 36px;
+		height: 100%;
+		border-radius: 0 36px 36px 0;
+		color: var(--light);
+		background: var(--red);
+	}
+
+	#content nav form.show ~ .notification,
+	#content nav form.show ~ .profile {
+		display: none;
+	}
+
+	#content main .box-info {
+		grid-template-columns: 1fr;
+	}
+
+	#content main .table-data .head {
+		min-width: 420px;
+	}
+	#content main .table-data .order table {
+		min-width: 420px;
+	}
+	#content main .table-data .todo .todo-list {
+		min-width: 420px;
+	}
+}
+
+.hapus-link {
+    font-size: 12px !important;
+    padding: 2px 7px !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .form_warga {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .form_warga input[type="text"],
+    .form_warga input[type="date"],
+    .form_warga select,
+    .form_warga button[type="submit"] {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media screen and (max-width: 768px) {
+	#sidebar {
+		width: 200px;
+	}
+
+	#content {
+		width: calc(100% - 60px);
+		left: 200px;
+	}
+
+	#content nav .nav-link {
+		display: none;
+	}
+}
+
+
+/* General Body/Background for context (optional, but good for modal contrast) */
+
+/* Modal Overlay: Centered and full screen */
+/* Modal Overlay: Centered and full screen relative to the current viewport */
+/* Modal Overlay: Centered and full screen, ignoring other content's flow */
+.modal-overlay {
+    position: fixed; /* Crucial: Fixes it to the viewport, ignoring page layout */
+    top: 0;
+    left: 0;
+    width: 100vw;   /* Ensures it covers the entire viewport width */
+    height: 100vh;  /* Ensures it covers the entire viewport height */
+    z-index: 9999; /* Set a very high z-index to guarantee it's on top of everything */
+    background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay for better contrast */
+
+    /* Flexbox for perfect centering of children */
+    display: flex;          /* Activates flex container */
+    justify-content: center; /* Centers content horizontally */
+    align-items: center;    /* Centers content vertically */
+
+    /* Ensure it doesn't scroll if content is long */
+    overflow: hidden; /* Prevent scrolling on the overlay itself if modal box scrolls */
+}
+
+/* Modal Box (main container, no change to outer dimensions) */
+.modal-box {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 400px; /* Keeping the narrower max-width */
+    position: relative;
+    overflow: hidden;
+    animation: fadeInScale 0.3s ease-out forwards;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-height: auto;
+	margin: 0 auto; /* Center the modal box horizontally */
+	margin-top: 50px;
+	padding: 20px;
+	padding-left: 25px;
+	padding-right: 25px;
+	box-sizing: border-box; /* Ensures padding is included in width/height calculations */
+}
+
+/* Modal Header Section (no changes here for internal form elements) */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px; /* Padding for the header area */
+    border-bottom: 1px solid #eee;
+    position: relative;
+	text-align: center;
+    flex-shrink: 0;
+}
+
+.modal-header h4 {
+	text-align: center;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 25px;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.modal-header .modal-close {
+	color: none;
+	background: none;
+    font-size: 2rem;
+    position: absolute;
+    top: 0.1rem;
+    right: 0rem;
+    cursor: pointer;
+	border-color: none;
+}
+
+.form-group {
+    margin-bottom: 12px;
+	margin-top: 12px; /* Slightly reduced vertical space between form groups */
+}
+
+/* Input Labels */
+.input-label {
+    display: block;
+    margin-bottom: 8px; /* Slightly reduced margin below label */
+    color: #666;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form Controls (Inputs, Selects) */
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Submit Button (SIMPAN) */
+.submit-btn {
+    background-color: var(--green);
+    color: #ffffff;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 25px; /* Slightly reduced margin above the button */
+    width: 100%;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+
+/* Keyframe Animation */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* JavaScript for closing modal - ensure you have this in your script */
+/*
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+*/
